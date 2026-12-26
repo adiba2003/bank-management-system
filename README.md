@@ -50,6 +50,16 @@ npm run create-admin -- "Name" "email" "password" [phone]  # Create an admin via
 npm test                                                   # Run end-to-end real-time smoke tests
 ```
 
+## Deploy on Render
+
+This repository includes a production `Dockerfile` (`node:24-slim` with built-in `node:sqlite`) and a `render.yaml` Blueprint for one-click deployment with **full real-time SSE support**:
+
+1. Sign in at [render.com](https://render.com) with your GitHub account.
+2. Click **New +** -> **Blueprint** (or **Web Service**) and select `adiba2003/bank-management-system`.
+3. Render automatically reads `render.yaml` and builds the Docker image, sets `HOST=0.0.0.0`, configures the `/api/health` check, and launches your live HTTPS URL.
+
+> **Note on data persistence:** Render's **Free** web tier uses an ephemeral filesystem (so SQLite data resets when the service sleeps/redeploys). To keep SQLite data permanently on Render, switch the service plan to **Starter** and uncomment the `disk` section mounted at `/app/data` in `render.yaml`.
+
 ## Project Structure
 
 ```text

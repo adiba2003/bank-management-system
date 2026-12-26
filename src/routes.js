@@ -77,6 +77,11 @@ function getClientIp(req) {
   return req.socket?.remoteAddress || '127.0.0.1';
 }
 
+function isSecureRequest(req) {
+  const proto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
+  return proto === 'https';
+}
+
 function getCurrentUser(req, db) {
   const cookies = parseCookies(req.headers.cookie || '');
   const token = cookies[config.SESSION_COOKIE];
@@ -369,7 +374,7 @@ async function handleApi(req, res, url) {
         res,
         201,
         { user: result.user, account_number: result.accountNumber },
-        { 'Set-Cookie': buildSessionCookie(result.session.token, result.session.ttlSeconds) }
+        { 'Set-Cookie': buildSessionCookie(result.session.token, result.session.ttlSeconds, { secure: isSecureRequest(req) }) }
       );
     }
 
@@ -453,7 +458,7 @@ async function handleApi(req, res, url) {
         res,
         201,
         { user: result.user, account_number: result.accountNumber },
-        { 'Set-Cookie': buildSessionCookie(result.session.token, result.session.ttlSeconds) }
+        { 'Set-Cookie': buildSessionCookie(result.session.token, result.session.ttlSeconds, { secure: isSecureRequest(req) }) }
       );
     }
 
@@ -483,7 +488,7 @@ async function handleApi(req, res, url) {
         res,
         200,
         { user: sanitizeUser(found) },
-        { 'Set-Cookie': buildSessionCookie(session.token, session.ttlSeconds) }
+        { 'Set-Cookie': buildSessionCookie(session.token, session.ttlSeconds, { secure: isSecureRequest(req) }) }
       );
     }
 
@@ -493,7 +498,7 @@ async function handleApi(req, res, url) {
       if (token) {
         db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(hashToken(token));
       }
-      return sendJson(res, 200, { ok: true }, { 'Set-Cookie': buildClearSessionCookie() });
+      return sendJson(res, 200, { ok: true }, { 'Set-Cookie': buildClearSessionCookie({ secure: isSecureRequest(req) }) });
     }
 
     if (method === 'GET' && pathname === '/api/auth/me') {

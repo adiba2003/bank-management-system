@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: padmatrust-bank-management
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_DIR
+        value: /app/data
+      - key: DB_PATH
+        value: /app/data/bank.db
+    # To persist SQLite data across redeploys/restarts, upgrade plan to `starter`
+    # and uncomment the disk block below:
+    # disk:
+    #   name: bank-sqlite-data
+    #   mountPath: /app/data
+    #   sizeGB: 1

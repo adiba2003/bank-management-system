@@ -9,7 +9,7 @@ const DATA_DIR = process.env.DATA_DIR
 
 module.exports = {
   PORT: Number(process.env.PORT || 3000),
-  HOST: process.env.HOST || '127.0.0.1',
+  HOST: process.env.HOST || (process.env.RENDER ? '0.0.0.0' : '127.0.0.1'),
   ROOT_DIR,
   PUBLIC_DIR: path.join(ROOT_DIR, 'public'),
   DATA_DIR,

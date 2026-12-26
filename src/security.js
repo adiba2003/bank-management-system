@@ -64,12 +64,12 @@ function parseCookies(cookieHeader) {
   return cookies;
 }
 
-function buildSessionCookie(token, maxAgeSeconds) {
-  return `${config.SESSION_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSeconds}`;
+function buildSessionCookie(token, maxAgeSeconds, { secure = false } = {}) {
+  return `${config.SESSION_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSeconds}${secure ? '; Secure' : ''}`;
 }
 
-function buildClearSessionCookie() {
-  return `${config.SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`;
+function buildClearSessionCookie({ secure = false } = {}) {
+  return `${config.SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure ? '; Secure' : ''}`;
 }
 
 function roundMoney(value) {
