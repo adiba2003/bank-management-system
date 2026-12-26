@@ -1,5 +1,9 @@
 # PadmaTrust Bank PLC — Real-Time Bank Management System
 
+[![Live on Render](https://img.shields.io/badge/Live_App-Render-0f3d3e?style=for-the-badge)](https://padmatrust-bank-management.onrender.com/)
+
+**Live URL:** https://padmatrust-bank-management.onrender.com/
+
 A full-stack, zero-external-dependency **Real-Time Bank Management System** web application built with **Node.js**, built-in **SQLite (`node:sqlite`)**, **Server-Sent Events (SSE)** for live updates, and a responsive **HTML / CSS / JavaScript** frontend.
 
 > **Zero Demo Accounts:** The system starts with a completely clean empty database. On first launch, you create your real primary **Administrator** account directly from the browser (or CLI), and real customers register via **Open Account**.
