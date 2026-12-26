@@ -1,0 +1,17 @@
+{
+  "name": "padmatrust-bank-management-system",
+  "version": "1.0.0",
+  "description": "Full-stack Bank Management System web application built with Node.js, built-in SQLite (node:sqlite), and a modern responsive HTML/CSS/JS frontend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "reset-db": "node src/setup.js --reset",
+    "create-admin": "node src/setup.js --create-admin",
+    "test": "node tests/smoke.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}
